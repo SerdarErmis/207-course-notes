@@ -22,6 +22,19 @@ public class DigitSum {
      */
     public static int digitSum(int n) {
         // TODO: complete
-        return 0;
+//        String number = String.valueOf(Math.abs(n));
+//        int length = number.length();
+//        int sum = 0;
+//        for (int i = 0; i < length; i += 1) {
+//            sum += Integer.valueOf(number.charAt(i)) - '0';
+//        }
+//        return sum;
+        n = Math.abs(n);
+        int sum = 0;
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        return sum;
     }
 }

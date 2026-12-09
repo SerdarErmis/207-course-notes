@@ -1,4 +1,5 @@
 @startuml
+!pragma layout smetana
 skinparam dpi 150
 skinparam classAttributeIconSize 0
 hide empty members
@@ -30,16 +31,56 @@ abstract class Item {
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 
+abstract class LoanableItem {
+  - loanPeriodDays : int
+  + getLoanPeriodDays() : int
+}
+
+class Book
+class DVD
+
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
 
+class ReferenceOnlyItem
+
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+
+abstract class Person {
+  - name : String
+}
+
+class Member {
+  + placeHold(item : LoanableItem) : Hold
+}
+
+class Librarian {
+  + checkOut(item : LoanableItem, member : Member) : void
+}
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
 
+class Hold {
+  - datePlaced : LocalDate
+}
+
 ' TODO: add the arrows between all of your types.
+
+Item <|-- LoanableItem
+Item <|-- ReferenceOnlyItem
+LoanableItem <|-- Book
+LoanableItem <|-- DVD
+
+Person <|-- Member
+Person <|-- Librarian
+
+Hold "0..*" --> "1" Member : requested by
+Hold "0..*" --> "1" LoanableItem : reserves
+
+Librarian ..> LoanableItem : checks out
+Librarian ..> Member : checks out items for
 
 @enduml
